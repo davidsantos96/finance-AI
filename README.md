@@ -5,7 +5,7 @@
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)
 ![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite)
 ![Vercel](https://img.shields.io/badge/Vercel-Serverless-000000?style=flat-square&logo=vercel)
-![Anthropic](https://img.shields.io/badge/Anthropic-Claude_Sonnet-CC785C?style=flat-square)
+![Anthropic](https://img.shields.io/badge/Anthropic-Claude_Haiku-CC785C?style=flat-square)
 
 ---
 
@@ -41,7 +41,7 @@ A aplicação foi projetada com **privacidade por design** — nenhum dado é pe
 |---|---|
 | **Cadastro de gastos** | Adicione descrição e valor com máscara monetária automática |
 | **Categorização local** | Pré-categorização por palavras-chave antes mesmo de acionar a IA |
-| **Análise por IA** | Claude Sonnet classifica, colore e analisa todos os gastos de uma vez |
+| **Análise por IA** | Claude Haiku classifica, colore e analisa todos os gastos de uma vez |
 | **Insights financeiros** | Alertas de gastos excessivos, pontos positivos e conselho estratégico |
 | **Gráfico donut interativo** | Visualização por categoria com hover e tooltip |
 | **Exportação PDF** | Relatório completo com tabelas, gráfico donut e análise da IA (3 páginas) |
@@ -80,7 +80,7 @@ Browser (React SPA)
             ├── Teto global (200 chamadas totais)
             ├── Validação e sanitização dos inputs
             │
-            └── Anthropic API (Claude Sonnet)
+            └── Anthropic API (Claude Haiku)
                     Prompt com Prefill → resposta JSON puro
 ```
 
@@ -100,7 +100,7 @@ Serverless:
   1. Checa rate limit por IP
   2. Valida e sanitiza inputs
   3. Monta prompt com dados financeiros
-  4. Chama claude-sonnet-4-20250514 com Prefill "{"
+  4. Chama claude-haiku-5-5 (JSON puro exigido no prompt)
   5. Parseia JSON retornado
   6. Incrementa contador global
         │
@@ -236,7 +236,7 @@ Quando excedido, a API retorna `429 Too Many Requests` com uma mensagem informan
 Máximo: 200 chamadas totais por instância serverless
 ```
 
-Proteção de orçamento absoluta. Com o modelo Sonnet, isso representa um custo controlado mesmo no pior cenário de abuso.
+Proteção de orçamento absoluta. Com o modelo Haiku, isso representa um custo controlado mesmo no pior cenário de abuso.
 
 ### Validação de Inputs
 
@@ -367,7 +367,7 @@ Gera uma planilha `.xlsx` com `ExcelJS`:
 | React 19 | Interface e gerenciamento de estado |
 | Vite 6 | Bundler e dev server |
 | Vercel Serverless | Backend / API route |
-| Anthropic SDK | Integração com Claude Sonnet |
+| Anthropic SDK | Integração com Claude Haiku |
 | Recharts | Gráfico donut interativo |
 | jsPDF + jspdf-autotable | Geração de PDF |
 | ExcelJS + FileSaver | Geração de planilha Excel |

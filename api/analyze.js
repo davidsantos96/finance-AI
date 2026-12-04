@@ -123,19 +123,22 @@ export default async function handler(req, res) {
       }`;
 
     const response = await anthropic.messages.create({
-      model: 'claude-sonnet-4-20250514',
-      max_tokens: 1024,
-      messages: [
-        { role: 'user', content: prompt },
-        { role: 'assistant', content: '{' }, // Prefill: força JSON puro
-      ],
+      model: 'claude-haiku-5-5',
+      max_tokens: 4096, // folga para o raciocínio adaptativo + JSON de saída
+      output_config: { effort: 'low' }, // tarefa simples: menos tokens de raciocínio
+      // Haiku 5.5 não aceita prefill de assistant; o JSON puro é exigido no prompt.
+      messages: [{ role: 'user', content: prompt }],
     });
 
     // Incrementa contador global após chamada bem-sucedida
     globalCount += 1;
 
-    let content = '{' + response.content[0].text;
-    content = content.replace(/```json|```/g, '').trim();
+    // O primeiro bloco pode ser "thinking"; pegamos o bloco de texto.
+    const textBlock = response.content.find(b => b.type === 'text');
+    let content = (textBlock?.text ?? '').replace(/```json|```/g, '').trim();
+    const inicio = content.indexOf('{');
+    const fim = content.lastIndexOf('}');
+    if (inicio !== -1 && fim > inicio) content = content.slice(inicio, fim + 1);
 
     try {
       const data = JSON.parse(content);
